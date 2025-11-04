@@ -1,0 +1,13 @@
+# Airflow with custom dependencies for our DAGs
+FROM apache/airflow:2.8.1-python3.10
+
+USER airflow
+
+# Install only the additional packages not in base Airflow image
+RUN pip install --no-cache-dir --user \
+    openpyxl==3.1.5 \
+    mlflow==2.9.2
+
+ENV PYTHONPATH=/opt/airflow
+
+WORKDIR /opt/airflow

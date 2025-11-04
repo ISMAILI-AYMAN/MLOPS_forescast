@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: forecast-config
+data:
+  mlflow_uri: "http://mlflow-service:5000"
+  log_level: "INFO"
+  model_path: "/app/models/artifacts/hgbr.pkl"
+  data_path: "/app/data"
+

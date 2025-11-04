@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: production
+
+resources:
+- ../base
+
+commonLabels:
+  environment: production
+
+images:
+- name: ghcr.io/YOUR_ORG/demand-forecast-api
+  newTag: latest
+- name: ghcr.io/YOUR_ORG/demand-forecast-dashboard
+  newTag: latest
+
+replicas:
+- name: forecast-api
+  count: 5
+- name: forecast-dashboard
+  count: 3
+

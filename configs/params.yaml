@@ -1,0 +1,26 @@
+# Configuration for Dynamic Demand Forecasting Pipeline
+
+data:
+  min_history_days: 28
+  
+features:
+  lags: [1, 7, 14]
+  roll_mean: [7, 14]
+  roll_std: [7, 14]
+  
+model:
+  loss: poisson
+  learning_rate: 0.08
+  max_depth: 6
+  max_iter: 400
+  validation_holdout_days: 28
+  
+inventory:
+  lead_time_days: 7
+  service_level: 0.95
+  on_hand_default: 0
+  z_scores:
+    0.90: 1.28
+    0.95: 1.65
+    0.99: 2.33
+

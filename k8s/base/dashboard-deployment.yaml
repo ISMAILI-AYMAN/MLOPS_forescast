@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forecast-dashboard
+  labels:
+    app: forecast-dashboard
+    component: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: forecast-dashboard
+  template:
+    metadata:
+      labels:
+        app: forecast-dashboard
+    spec:
+      containers:
+      - name: dashboard
+        image: ghcr.io/YOUR_ORG/demand-forecast-dashboard:latest
+        ports:
+        - containerPort: 8501
+          name: http
+        env:
+        - name: API_URL
+          value: "http://forecast-api-service"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        volumeMounts:
+        - name: data-storage
+          mountPath: /app/data
+          readOnly: true
+      volumes:
+      - name: data-storage
+        persistentVolumeClaim:
+          claimName: data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: forecast-dashboard-service
+spec:
+  selector:
+    app: forecast-dashboard
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 8501
+    protocol: TCP
+    name: http
+
